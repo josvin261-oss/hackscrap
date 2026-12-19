@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Phantom Sans";
+  src: url("https://assets.hackclub.com/fonts/Phantom_Sans_0.7/Regular.woff2")
+    format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Phantom Sans";
+  src: url("https://assets.hackclub.com/fonts/Phantom_Sans_0.7/Bold.woff2")
+    format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme inline {
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+}
+
+:root {
+  --border: #e8e3da;
+  --ring: #ec3750;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: "Phantom Sans", system-ui, -apple-system, BlinkMacSystemFont,
+      "Segoe UI", sans-serif;
+    background-color: #fbfaf8;
+    color: #1f2937;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [type="button"]:not(:disabled),
+  [type="submit"]:not(:disabled),
+  a[href],
+  select:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+.font-hc {
+  font-family: "Phantom Sans", system-ui, -apple-system, sans-serif;
+}
+
+.font-scribble {
+  font-family: "Caveat", cursive;
+}
+
+.font-mono-hc {
+  font-family: "Space Mono", ui-monospace, monospace;
+}
+
+@keyframes hc-flag-wave {
+  0% {
+    transform: rotate(0deg);
+  }
+  30% {
+    transform: rotate(-4deg);
+  }
+  65% {
+    transform: rotate(3deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+.hc-flag-link {
+  transform-origin: top left;
+  transition: transform 0.25s ease;
+}
+
+.hc-flag-link:hover {
+  animation: hc-flag-wave 0.6s ease-in-out;
+}
+
+.chill-card {
+  background: #ffffff;
+  border: 1px solid #eae5dc;
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(24, 24, 27, 0.03);
+  transition: transform 0.2s ease, box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.chill-card:hover {
+  transform: translateY(-2px);
+  border-color: #d9d2c5;
+  box-shadow: 0 10px 24px -10px rgba(31, 41, 55, 0.11),
+    0 2px 6px -2px rgba(31, 41, 55, 0.05);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #fbfaf8;
+}
+::-webkit-scrollbar-thumb {
+  background: #dcd6cb;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #c5bdb0;
+}
